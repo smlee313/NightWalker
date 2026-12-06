@@ -1,0 +1,18 @@
+{
+  "ml_model": "LGBM spatial deep",
+  "historical_model": "Historical daytype",
+  "default_method": "historical",
+  "selection_metric": "validation nighttime pairwise accuracy; MAE tie-break",
+  "training_rows": 236180,
+  "train_last_target": "2026-10-18 23:50:00",
+  "sensor_count": 107,
+  "horizon_minutes": 30,
+  "ml_log_target": false,
+  "sensor_signature": "b4fd61b6248e4c459286362027bbdbe7722178f161e4752126b6700e8755981b",
+  "files": {
+    "sensors.csv": "87920bb3acbfe7abc1b40792d5f5317e5c7485ee2cf6698580b2131a00e8547f",
+    "forecasts.npz": "8604de6895d1f43224bf2d1a38a48c3ed87572752dd64baacb72229ba515fe09",
+    "lightgbm_model.txt": "e926108797f7d1be603aa0f390c8a7cdebfe433326e47dc82343431f3c48e084"
+  },
+  "weekly_profile": true
+}

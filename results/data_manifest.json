@@ -1,0 +1,32 @@
+[
+  {
+    "filename": "서울시 도시데이터 센서(S-DoT) 유동인구 설치 위치정보_251113.xlsx",
+    "size_bytes": 21420,
+    "sha256": "aa3c0cd17abf6a561a86b8dbb2fbb9253f5991bb6361859a9573e96eef9c49b3"
+  },
+  {
+    "filename": "서울시 안심귀갓길 경로(2).csv",
+    "size_bytes": 57730,
+    "sha256": "7e9bd302b7bcf9bb8d26e5d6478bb5b0f1cbca75e69544c96ac89432f8422df2"
+  },
+  {
+    "filename": "서울시 자치구별 도보 네트워크 공간정보.csv",
+    "size_bytes": 112280517,
+    "sha256": "a20960535a56933d31ee399e7e300128157e7169d06aae4c74834e9c91bb571b"
+  },
+  {
+    "filename": "스마트서울 도시데이터 센서(S-DoT) 유동인구 측정 정보(1).csv",
+    "size_bytes": 47540753,
+    "sha256": "957eb21ee65a7cf1eac06593f15afc851f995e89fe636a3181cc851b87b74adb"
+  },
+  {
+    "filename": "안심귀갓길 경로 데이터_SHP.zip",
+    "size_bytes": 78746,
+    "sha256": "1575027f613a2386c0728471b803c0136124bb0599f2c9e13603725f4f7d0ddf"
+  },
+  {
+    "filename": "안심귀갓길 안전시설물 통합데이터_SHP.zip",
+    "size_bytes": 482869,
+    "sha256": "3f833eb22cc7887c2f6c2e35826df213048389fd165b8ccdf12c46b47d5d5072"
+  }
+]

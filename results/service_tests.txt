@@ -1,0 +1,20 @@
+ example     method       mode  distance_m  coverage_pct  safe_overlap_pct  estimated_count  facility_records_20m
+       1 historical   shortest      610.14         34.52              0.00            57.22                     0
+       1 historical   activity      610.14         34.52              0.00            57.22                     0
+       1 historical designated      618.53         14.94             65.84            57.22                    37
+       1 historical   balanced      618.53         14.94             65.84            57.22                    37
+       1         ml   shortest      610.14         34.52              0.00            52.33                     0
+       1         ml   activity      610.14         34.52              0.00            52.33                     0
+       1         ml designated      618.53         14.94             65.84            52.33                    37
+       1         ml   balanced      661.28         39.08             68.05            52.33                    37
+       2 historical   shortest      562.84         16.42             84.88            57.22                    38
+       2 historical   activity      584.21         44.23             85.43            57.22                    38
+       2 historical designated      562.84         16.42             84.88            57.22                    38
+       2 historical   balanced      584.21         44.23             85.43            57.22                    38
+       2         ml   shortest      562.84         16.42             84.88            52.33                    38
+       2         ml   activity      584.21         44.23             85.43            52.33                    38
+       2         ml designated      562.84         16.42             84.88            52.33                    38
+       2         ml   balanced      584.21         44.23             85.43            52.33                    38
+historical maximum export rounding error: 0.00002906
+ml maximum export rounding error: 0.00003046
+Route and forecast smoke tests passed.

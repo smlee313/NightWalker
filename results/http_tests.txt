@@ -1,0 +1,12 @@
+/ OK
+/app.js OK
+/offline-map.js OK
+/style.css OK
+/safe_routes.geojson OK
+/facilities.geojson OK
+/api/roads?south=37.48&west=126.98&north=37.49&east=127.00&zoom=16 OK
+/api/sensors?request=2026-12-06T21%3A00&method=ml OK
+안심귀갓길 비교 예시 / historical OK
+안심귀갓길 비교 예시 / ml OK
+보행 활동 근거 비교 예시 / historical OK
+보행 활동 근거 비교 예시 / ml OK

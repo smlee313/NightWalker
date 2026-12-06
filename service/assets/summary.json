@@ -1,0 +1,16 @@
+{
+  "raw_nodes": 212066,
+  "raw_links": 279016,
+  "usable_links": 263264,
+  "unique_pairs": 261842,
+  "safe_routes": 362,
+  "facilities": 11883,
+  "eligible_sensors": 93,
+  "total_sensors": 107,
+  "covered_length_pct_200m": 2.622052716257168,
+  "safe_buffer_length_pct": 1.901219391707414,
+  "safe_buffer_m": 15,
+  "coverage_threshold_pct": 50,
+  "sensor_signature": "b4fd61b6248e4c459286362027bbdbe7722178f161e4752126b6700e8755981b",
+  "network_sha256": "183029e455c166af1640162d8c8582c1cb020c213ac7005f7a651edee01dad4a"
+}

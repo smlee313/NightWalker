@@ -1,0 +1,18 @@
+{
+  "selected": "LGBM spatial deep",
+  "baseline": "Historical daytype",
+  "split_cutoffs": [
+    "2026-10-19 00:00:00",
+    "2026-10-26 00:00:00",
+    "2026-11-01 00:00:00"
+  ],
+  "horizon_minutes": 30,
+  "night_target_hours": "20:00-05:59",
+  "python": "3.13.5",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "lightgbm": "4.6.0",
+  "scipy": "1.17.0",
+  "seed": 42
+}
