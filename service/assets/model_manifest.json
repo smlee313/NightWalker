@@ -8,11 +8,11 @@
   "sensor_count": 107,
   "horizon_minutes": 30,
   "ml_log_target": false,
-  "sensor_signature": "b4fd61b6248e4c459286362027bbdbe7722178f161e4752126b6700e8755981b",
+  "sensor_signature": "268f7c7a078b884c01f61d623d5c415932d1f119fca274bc2c3193ac361ad2d6",
   "files": {
-    "sensors.csv": "87920bb3acbfe7abc1b40792d5f5317e5c7485ee2cf6698580b2131a00e8547f",
-    "forecasts.npz": "8604de6895d1f43224bf2d1a38a48c3ed87572752dd64baacb72229ba515fe09",
-    "lightgbm_model.txt": "e926108797f7d1be603aa0f390c8a7cdebfe433326e47dc82343431f3c48e084"
+    "sensors.csv": "8497fb4872b5a4dd35283c8ee542e65bc90d0dce5258be354f0773ce9e90081a",
+    "forecasts.npz": "df174945723616fbe0c82b04b8d176cf4004ec32eb1b7e2524b2f416c97f1a31",
+    "lightgbm_model.txt": "0393945a3abf7f0159b823347098503d6ed59f3bf6fa98f23a3606a141a637d1"
   },
   "weekly_profile": true
 }
