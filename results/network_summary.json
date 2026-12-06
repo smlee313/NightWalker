@@ -8,9 +8,9 @@
   "eligible_sensors": 93,
   "total_sensors": 107,
   "covered_length_pct_200m": 2.622052716257168,
-  "safe_buffer_length_pct": 1.901219391707414,
+  "safe_buffer_length_pct": 1.9012193917075106,
   "safe_buffer_m": 15,
   "coverage_threshold_pct": 50,
-  "sensor_signature": "b4fd61b6248e4c459286362027bbdbe7722178f161e4752126b6700e8755981b",
-  "network_sha256": "183029e455c166af1640162d8c8582c1cb020c213ac7005f7a651edee01dad4a"
+  "sensor_signature": "268f7c7a078b884c01f61d623d5c415932d1f119fca274bc2c3193ac361ad2d6",
+  "network_sha256": "45b4ca8e996267e26f7b4db56ef576de9f90782749239532caca20800e917f00"
 }

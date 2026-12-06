@@ -20,7 +20,12 @@ def read_shape(path):
                 if suffix in {'.shp','.dbf','.shx','.prj','.cpg'}: Path(tmp,'data'+suffix).write_bytes(z.read(name))
         return gpd.read_file(Path(tmp,'data.shp'),encoding='cp949').to_crs(4326)
 
-def project(geom): return sh.transform(geom,TO_M.transform,interleaved=False)
+def project(geom):
+    def transform_coordinates(coords):
+        x, y = TO_M.transform(coords[:, 0], coords[:, 1])
+        return np.column_stack((x, y))
+
+    return sh.transform(geom, transform_coordinates)
 
 def build_network(src,meta):
     d=pd.read_csv(src/'서울시 자치구별 도보 네트워크 공간정보.csv',encoding='cp949',low_memory=False); n=d[d['노드링크 유형'].eq('NODE')].copy(); l=d[d['노드링크 유형'].eq('LINK')].copy(); points=sh.from_wkt(n['노드 WKT'].to_numpy(),on_invalid='ignore'); ok=~sh.is_missing(points)&~sh.is_empty(points); n=n[ok].reset_index(drop=True); points=points[ok]; coords=sh.get_coordinates(points); xy=np.column_stack(TO_M.transform(coords[:,0],coords[:,1])); ids=pd.Index(n['노드 ID'])
@@ -40,7 +45,7 @@ def sensor_signature(d):
 
 def main():
     parser = argparse.ArgumentParser(description='Build road assets using exported notebook models; no retraining.')
-    parser.add_argument('--data', type=Path, default=ROOT/'data')
+    parser.add_argument('--data', type=Path, default=ROOT/'dataset')
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     manifest_file = OUT/'model_manifest.json'
