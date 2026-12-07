@@ -1,0 +1,17 @@
+{
+  "name": "Four distinct routes (LightGBM)",
+  "origin": [
+    37.482261897397535,
+    126.97391345550967
+  ],
+  "destination": [
+    37.488340938830774,
+    126.98173248962975
+  ],
+  "request": "2026-12-06T21:00",
+  "method": "ml",
+  "radius": 200,
+  "alpha": 3,
+  "beta": 3,
+  "detour": 1.5
+}

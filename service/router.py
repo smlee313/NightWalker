@@ -117,7 +117,7 @@ class NightWalk:
         t,target,vals=self.forecast(request,method); start,ds=self.snap(origin); end,de=self.snap(destination)
         if start==end: raise ValueError('Origin and destination snap to the same road node.')
         if self.components[start]!=self.components[end]: raise ValueError('The selected points are on disconnected outdoor road networks.')
-        p,e=self.reconstruct(self.short_graph,self.short_edges,start,end); shortest=self.features(p,e,vals,radius); shortest.update({'mode':'shortest','weight_factor':0.0,'detour_pct':0.0,'same_as_shortest':True}); results=[shortest]
+        p,e=self.reconstruct(self.short_graph,self.short_edges,start,end); shortest=self.features(p,e,vals,radius); shortest.update({'mode':'shortest','weight_factor':0.0,'detour_pct':0.0,'same_as_shortest':True}); results=[shortest]; edge_paths=[e]
         # No nearby reliable sensor means no evidence, not a prediction of zero people.
         known=self.distance<=radius; scaled=np.clip(vals[self.sensor]/max(float(self.forecasts['scale_'+method]),1.),0,1); activity_penalty=np.where(known,1-scaled,1.)
         for mode,a,b in [('activity',alpha,0),('designated',0,beta),('balanced',alpha,beta)]:
@@ -126,5 +126,29 @@ class NightWalk:
                 w=self.length*(1+factor*(a*activity_penalty+b*(1-self.overlap))); sel=self.choose_edges(w); g=self.graph(w[sel]); pp,ee=self.reconstruct(g,sel,start,end); dist=float(self.length[ee].sum())
                 if dist<=shortest['distance_m']*detour+1e-3:
                     chosen=(pp,ee,factor); break
-            pp,ee,factor=chosen; r=self.features(pp,ee,vals,radius); r.update({'mode':mode,'weight_factor':factor,'detour_pct':100*(r['distance_m']/shortest['distance_m']-1),'same_as_shortest':bool(np.array_equal(e,ee))}); results.append(r)
-        return {'request':t.isoformat(timespec='minutes'),'target':target.isoformat(timespec='minutes'),'method':method,'radius_m':radius,'origin_snap':self.coords[start][::-1].tolist(),'destination_snap':self.coords[end][::-1].tolist(),'origin_offset_m':ds,'destination_offset_m':de,'routes':results,'notice':'Typical weekly forecast trained on Sep 28–Oct 18, 2026; not live pedestrian counts. Route-level counts are midpoint-based proxies only. No verified safety or access guarantee.'}
+            pp,ee,factor=chosen; r=self.features(pp,ee,vals,radius); r.update({'mode':mode,'weight_factor':factor,'detour_pct':100*(r['distance_m']/shortest['distance_m']-1),'same_as_shortest':bool(np.array_equal(e,ee))}); results.append(r); edge_paths.append(ee)
+        # Identify coincident paths without changing the optimization or its weights.
+        groups=[]
+        for i, route in enumerate(results):
+            match=next((j for j, g in enumerate(groups) if np.array_equal(edge_paths[i], edge_paths[g[0]])), None)
+            if match is None:
+                match=len(groups); groups.append([])
+            groups[match].append(i)
+            route['path_id']=match+1
+        for group in groups:
+            for i in group:
+                route=results[i]
+                route['coincident_modes']=[results[j]['mode'] for j in group if j!=i]
+                reasons=[]
+                if route['mode']!='shortest':
+                    if route['mode']=='activity' and alpha==0 or route['mode']=='designated' and beta==0 or route['mode']=='balanced' and alpha==0 and beta==0:
+                        reasons.append('preference_disabled')
+                    if route['weight_factor']==0 and not reasons:
+                        reasons.append('distance_limit_fallback')
+                    elif 0<route['weight_factor']<1:
+                        reasons.append('distance_limit_reduced_weight')
+                    if route['same_as_shortest'] and not reasons:
+                        reasons.append('same_optimum_at_applied_weights')
+                route['routing_notes']=reasons
+        diagnostics={'unique_paths':len(groups),'all_routes_lack_sensor_evidence':all(r['covered_m']<=1e-6 for r in results),'all_routes_lack_designated_proximity':all(r['safe_overlap_m']<=1e-6 for r in results),'max_distance_ratio':detour}
+        return {'request':t.isoformat(timespec='minutes'),'target':target.isoformat(timespec='minutes'),'method':method,'radius_m':radius,'origin_snap':self.coords[start][::-1].tolist(),'destination_snap':self.coords[end][::-1].tolist(),'origin_offset_m':ds,'destination_offset_m':de,'routes':results,'diagnostics':diagnostics,'notice':'Typical weekly forecast trained on Sep 28–Oct 18, 2026; not live pedestrian counts. Route-level counts are midpoint-based proxies only. No verified safety or access guarantee.'}
