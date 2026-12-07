@@ -1,0 +1,22 @@
+{
+  "name": "Fixed Sadang / Isu area demonstration",
+  "query": {
+    "origin": [
+      37.482261897397535,
+      126.97391345550967
+    ],
+    "destination": [
+      37.488340938830774,
+      126.98173248962975
+    ],
+    "request": "2026-12-06T21:00",
+    "method": "ml",
+    "radius": 200,
+    "alpha": 3,
+    "beta": 3,
+    "detour": 1.5
+  },
+  "target": "2026-12-06T21:30",
+  "unique_geometry_sets": 4,
+  "min_pairwise_difference": 0.18711852362969406
+}

@@ -1,0 +1,7 @@
+mode_a,mode_b,length_weighted_jaccard_distance
+shortest,activity,0.4774526471805173
+shortest,designated,0.4220686340775629
+shortest,balanced,0.18711852362969406
+activity,designated,0.5864340977842459
+activity,balanced,0.5142589898660067
+designated,balanced,0.3043439255363918
