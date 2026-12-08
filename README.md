@@ -72,9 +72,9 @@ Place the original files in `dataset/`. Keep the SHP archives compressed.
 
 | File | Source |
 |---|---|
-| 스마트서울 도시데이터 센서(S-DoT) 유동인구 측정 정보(1).csv | [OA-15964](https://data.seoul.go.kr/dataList/OA-15964/S/1/datasetView.do) |
+| 스마트서울 도시데이터 센서(S-DoT) 유동인구 측정 정보.csv | [OA-15964](https://data.seoul.go.kr/dataList/OA-15964/S/1/datasetView.do) |
 | 서울시 도시데이터 센서(S-DoT) 유동인구 설치 위치정보_251113.xlsx | [OA-15964](https://data.seoul.go.kr/dataList/OA-15964/S/1/datasetView.do) |
-| 서울시 안심귀갓길 경로(2).csv | [OA-21695](https://data.seoul.go.kr/dataList/OA-21695/S/1/datasetView.do) |
+| 서울시 안심귀갓길 경로.csv | [OA-21695](https://data.seoul.go.kr/dataList/OA-21695/S/1/datasetView.do) |
 | 서울시 자치구별 도보 네트워크 공간정보.csv | [OA-21208](https://data.seoul.go.kr/dataList/OA-21208/S/1/datasetView.do) |
 | 안심귀갓길 경로 데이터_SHP.zip | [OA-21695](https://data.seoul.go.kr/dataList/OA-21695/S/1/datasetView.do) |
 | 안심귀갓길 안전시설물 통합데이터_SHP.zip | [OA-21696](https://data.seoul.go.kr/dataList/OA-21696/S/1/datasetView.do) |
